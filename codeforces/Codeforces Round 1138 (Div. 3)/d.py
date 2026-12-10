@@ -1,3 +1,6 @@
+import sys
+
+input = sys.stdin.readline
 
 t = int(input())
 for _ in range(t):
@@ -5,7 +8,6 @@ for _ in range(t):
     x = list(map(int, input().split()))
     y = list(map(int, input().split()))
     sunny_left = aubrey_left = 0
-
     for i in range(n - 1, -1, -1):
         diff = x[i] - y[i]
         next_sunny_left = max(diff + sunny_left, aubrey_left)
