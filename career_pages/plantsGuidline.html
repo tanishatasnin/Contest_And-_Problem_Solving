@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Plant Image Understanding Project — 3-Part Execution Plan</title>
+<style>
+  @page { size: A4; margin: 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.45;
+    font-size: 11px;
+    margin: 0;
+  }
+  h1 {
+    font-size: 20px;
+    color: #0f172a;
+    margin: 0 0 4px 0;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 6px;
+  }
+  .subtitle { color: #475569; font-size: 11.5px; margin-bottom: 14px; }
+  .part {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+    page-break-inside: avoid;
+  }
+  .part-1 { background: #eff6ff; border-left: 6px solid #2563eb; }
+  .part-2 { background: #f0fdf4; border-left: 6px solid #16a34a; }
+  .part-3 { background: #f5f3ff; border-left: 6px solid #7c3aed; }
+  .part h2 { margin: 0 0 6px 0; font-size: 14px; }
+  .part-1 h2 { color: #1d4ed8; }
+  .part-2 h2 { color: #15803d; }
+  .part-3 h2 { color: #6d28d9; }
+  .goal-box {
+    background: rgba(255,255,255,0.75);
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px 0;
+    background: #fff;
+    font-size: 10.5px;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .gate {
+    background: #fff;
+    border: 1px dashed #64748b;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 10.8px;
+  }
+  .gate strong { color: #0f172a; }
+  ul { margin: 4px 0 6px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  .flow-box {
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: Consolas, monospace;
+    padding: 12px 14px;
+    border-radius: 8px;
+    white-space: pre;
+    font-size: 10.5px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .grid-2 {
+    display: flex;
+    gap: 14px;
+    page-break-inside: avoid;
+  }
+  .grid-2 > div {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .grid-2 h3 { margin: 0 0 6px 0; font-size: 12.5px; color: #0f172a; }
+  .checklist {
+    background: #fff;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 12px;
+  }
+  .checklist h3 { margin: 0 0 6px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Project Development Plan — 3-Part Execution Roadmap</h1>
+<div class="subtitle">
+  Plant Image Recognition &amp; Geographic Context Understanding Using Deep Learning and Vision-Language Models<br>
+  <strong>Goal:</strong> 5,000–6,000 GPS-camera plant images &nbsp;|&nbsp; <strong>Current Phase:</strong> 100-Image Full System Pilot
+</div>
+
+<!-- PART 1 -->
+<div class="part part-1">
+  <h2>🔵 PART 1 — Dataset + Detection Foundation (100 Images)</h2>
+  <div class="goal-box">
+    <strong>Goal:</strong> Build a clean 100-image pilot dataset and verify 3-class detection/classification before scaling.<br>
+    <strong>Why first:</strong> Catching annotation/schema errors at 100 images prevents wasting time in OCR and VLM stages.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Step</th>
+        <th style="width:43%;">You / Team (Manual)</th>
+        <th style="width:43%;">AI Assistant (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1.1 Roboflow Setup</strong></td>
+        <td>Confirm 3 classes: <code>plant</code>, <code>leaf</code>, <code>gps_metadata</code> (full panel). Delete old classes (<code>plant_details</code>, <code>plants-p_1</code>).</td>
+        <td>Class schema + folder structure + repo scaffold.</td>
+      </tr>
+      <tr>
+        <td><strong>1.2 Guideline Freeze</strong></td>
+        <td>Brief annotation team; practice on 2–3 test images.</td>
+        <td>Annotation guideline (tight box rule, leaf cluster rule, overlay rule, edge-case list).</td>
+      </tr>
+      <tr>
+        <td><strong>1.3 100 Image Select</strong></td>
+        <td>6–8 species × 12–15 images + ~15 edge cases (missing overlay, blur, rotated text, date mismatch).</td>
+        <td>Selection checklist + species/edge-case quota table.</td>
+      </tr>
+      <tr>
+        <td><strong>1.4 Annotation</strong></td>
+        <td>3-class bounding boxes (2 annotators, 20 image overlap).</td>
+        <td>Agreement script (IoU, class agreement).</td>
+      </tr>
+      <tr>
+        <td><strong>1.5 OCR + Metadata GT</strong></td>
+        <td>Exact overlay text transcription; verify lat/lon/location/date/time/timezone.</td>
+        <td>JSON/CSV schema + validator script.</td>
+      </tr>
+      <tr>
+        <td><strong>1.6 QA Pair</strong></td>
+        <td>Write 3–5 questions + reference answer per image (~400 pairs).</td>
+        <td>QA template + question-type taxonomy.</td>
+      </tr>
+      <tr>
+        <td><strong>1.7 Split + Training</strong></td>
+        <td>Run on Kaggle T4 (ResNet/ViT + YOLO/RT-DETR).</td>
+        <td>Split script (60/20/20, no-leakage) + training + mAP/F1 evaluation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gate">
+    <strong>Part 1 Gate (Pass → Part 2):</strong>
+    <ul>
+      <li>Annotator IoU ≥ 0.70; class agreement ≥ 90%.</li>
+      <li>Detection cleanly localizes <code>plant</code> and <code>gps_metadata</code> boxes.</li>
+      <li><code>metadata_100.json</code> + <code>qa_100.json</code> valid with zero duplicate IDs.</li>
+      <li><strong>1-Day Feasibility:</strong> Steps 1.1–1.3 + annotation start possible in 1 day; 1.4–1.7 require 3–5 days.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PART 2 -->
+<div class="part part-2">
+  <h2>🟢 PART 2 — OCR + GPS Metadata Extraction</h2>
+  <div class="goal-box">
+    <strong>Goal:</strong> Detector crop → OCR → Regex parser → Structured JSON → Compare with Ground Truth.<br>
+    <strong>Why second:</strong> VLM input depends on OCR text and parsed metadata. If this stage is unreliable, VLM experiments become meaningless.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Step</th>
+        <th style="width:43%;">You / Team (Manual)</th>
+        <th style="width:43%;">AI Assistant (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>2.1 Crop Pipeline</strong></td>
+        <td>Run script; report failed crops.</td>
+        <td>Crop-from-bbox module + save-crops script.</td>
+      </tr>
+      <tr>
+        <td><strong>2.2 OCR</strong></td>
+        <td>Run Tesseract + TrOCR on cropped regions.</td>
+        <td>OCR wrapper (fallback logic) + batch runner.</td>
+      </tr>
+      <tr>
+        <td><strong>2.3 Regex Parser</strong></td>
+        <td>Check output; provide failure cases.</td>
+        <td>GPS Map Camera parser: lat/lon, plus-code, location, date, time, GMT timezone.</td>
+      </tr>
+      <tr>
+        <td><strong>2.4 Evaluation</strong></td>
+        <td>—</td>
+        <td>CER/WER, coordinate error, field-level accuracy script + error taxonomy sheet.</td>
+      </tr>
+      <tr>
+        <td><strong>2.5 Iterate</strong></td>
+        <td>Send failure examples.</td>
+        <td>Update parser rules; re-run.</td>
+      </tr>
+      <tr>
+        <td><strong>2.6 Output Freeze</strong></td>
+        <td>Verify final output.</td>
+        <td><code>extracted_metadata_100.json</code> + error report.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gate">
+    <strong>Part 2 Gate (Pass → Part 3):</strong>
+    <ul>
+      <li>Clean overlay CER ≤ 10–15%.</li>
+      <li>Parser field accuracy ≥ 80%.</li>
+      <li>Error taxonomy ready (blur, rotation, map noise, formatting variation).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PART 3 -->
+<div class="part part-3">
+  <h2>🟣 PART 3 — Context + VLM + Evaluation + 6k Scale</h2>
+  <div class="goal-box">
+    <strong>Goal:</strong> Unified context → VLM A/B/C/D comparative runs → Full evaluation → Pilot Go/No-Go report → Scale to 5k–6k images.
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">Step</th>
+        <th style="width:43%;">You / Team (Manual)</th>
+        <th style="width:43%;">AI Assistant (Deliverables)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>3.1 Context Builder</strong></td>
+        <td>Run builder; manually inspect 5–10 JSON outputs.</td>
+        <td>Context JSON builder (image, class, boxes, OCR, metadata, confidence, source) + GT/pred separation.</td>
+      </tr>
+      <tr>
+        <td><strong>3.2 VLM Setup</strong></td>
+        <td>Kaggle T4: Qwen2.5-VL-3B/7B 4-bit setup.</td>
+        <td>Inference wrapper + prompt templates (A/B/C/D).</td>
+      </tr>
+      <tr>
+        <td><strong>3.3 A/B/C/D Runs</strong></td>
+        <td>Execute runs; manually inspect 20–30 outputs.</td>
+        <td>Experiment runner + logger.</td>
+      </tr>
+      <tr>
+        <td><strong>3.4 Eval Harness</strong></td>
+        <td>—</td>
+        <td>VQA accuracy/F1/semantic similarity, grounding accuracy, contradiction detection, hallucination rate, abstention quality.</td>
+      </tr>
+      <tr>
+        <td><strong>3.5 Pilot Report</strong></td>
+        <td>Provide observations.</td>
+        <td>Go/No-Go report + error analysis + T4 vs 24GB GPU decision.</td>
+      </tr>
+      <tr>
+        <td><strong>3.6 Scale Decision</strong></td>
+        <td>Team meeting.</td>
+        <td>Recommendation.</td>
+      </tr>
+      <tr>
+        <td><strong>3.7 6k Scale</strong></td>
+        <td>Full annotation + long training runs + optional QLoRA (if 24GB GPU).</td>
+        <td>Batch QC tooling, full configs, statistical tests (bootstrap CI), external baselines (FloraBD/MPBD-18), paper draft.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gate">
+    <strong>Part 3 Gate:</strong>
+    <ul>
+      <li>End-to-end pipeline runs with zero manual steps.</li>
+      <li>VLM stable on T4 with measurable latency.</li>
+      <li>A/B/C/D differences visible + error taxonomy complete.</li>
+      <li>Pass → Scale to 6k; Fail → Fix Part 1 or Part 2 first.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ONE PAGE MAP -->
+<div class="flow-box">PART 1  ──►  PART 2  ──►  PART 3
+Dataset       OCR +       Context +
++ Detection   Metadata    VLM + Eval
++ Classify    Extract     + 6k Scale
+   │             │             │
+   ▼             ▼             ▼
+metadata_100   extracted_    vlm_outputs_
+qa_100         metadata_100  pilot_report
+               error_taxonomy</div>
+
+<div class="grid-2">
+  <div>
+    <h3>⏱ Rough Timeline</h3>
+    <ul>
+      <li><strong>Part 1:</strong> ~1 week (depends on annotation team)</li>
+      <li><strong>Part 2:</strong> ~3–5 days</li>
+      <li><strong>Part 3 (Pilot):</strong> ~1 week</li>
+      <li><strong>Total Pilot (100 imgs):</strong> 2–3 weeks</li>
+      <li><strong>6k Scale:</strong> 4–8 weeks</li>
+    </ul>
+  </div>
+  <div>
+    <h3>🎯 Day 1 Realistic Target</h3>
+    <ul>
+      <li>Confirm 3 Roboflow classes (<code>plant</code>, <code>leaf</code>, <code>gps_metadata</code>).</li>
+      <li>Select 100 images (species balance + edge cases).</li>
+      <li>Brief team &amp; annotate 10 practice images.</li>
+      <li>AI delivers: guideline + JSON schema + validator script.</li>
+      <li><em>No training/VLM on Day 1.</em></li>
+    </ul>
+  </div>
+</div>
+
+<div class="checklist">
+  <h3>✅ Progress Tracker (Tick as you complete)</h3>
+  <ul>
+    <li>☐ Part 1.1–1.3: Roboflow 3-class setup + 100 image selection</li>
+    <li>☐ Part 1.4–1.6: 100-image annotation + OCR/Metadata GT + QA pairs</li>
+    <li>☐ Part 1.7: Classification + Detection trained on Kaggle T4</li>
+    <li>☐ Part 2: Crop → OCR → Regex parser → Evaluation complete</li>
+    <li>☐ Part 3: Context JSON + VLM A/B/C/D pilot runs complete</li>
+    <li>☐ Pilot Go/No-Go decision passed</li>
+    <li>☐ Scale to 5,000–6,000 images + full experiments</li>
+  </ul>
+</div>
+
+</body>
+</html>
